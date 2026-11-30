@@ -1,120 +1,135 @@
-import * as Device from "expo-device";
-import { Link } from "expo-router";
-import { Platform, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { AnimatedIcon } from "@/components/animated-icon";
-import { HintRow } from "@/components/hint-row";
-import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
-import { WebBadge } from "@/components/web-badge";
-import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
-
-function getDevMenuHint() {
-  if (Platform.OS === "web") {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === "android" ? "cmd+m (or ctrl+m)" : "cmd+d";
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+const ACTIONS = [
+  {
+    title: "Find Lawyers",
+    sub: "Filter by category, district, pro-bono",
+    icon: "search",
+    path: "/lawyers",
+  },
+  {
+    title: "Submit a Case",
+    sub: "Describe your legal problem",
+    icon: "document-text",
+    path: "/case-form",
+  },
+  {
+    title: "Community",
+    sub: "Posts, comments, likes in real time",
+    icon: "people",
+    path: "/community",
+  },
+  {
+    title: "Legal Tools",
+    sub: "Datepicker, videos, map, GraphQL, rating",
+    icon: "construct",
+    path: "/tools",
+  },
+  {
+    title: "Legal Assistant (AI)",
+    sub: "Ask legal questions in Bangla or English",
+    icon: "sparkles",
+    path: "/assistant",
+  },
+  {
+    title: "Reports (PDF)",
+    sub: "Live lawyers report with subtotals",
+    icon: "bar-chart",
+    path: "/report",
+  },
+  {
+    title: "My Profile",
+    sub: "Email, phone OTP, JWT",
+    icon: "person-circle",
+    path: "/profile",
+  },
+  {
+    title: "Login / Register",
+    sub: "Sign in to use all features",
+    icon: "log-in",
+    path: "/login",
+  },
+];
 
 export default function HomeScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Hello AinSutra{"\n"}(আইনসূত্র)
-          </ThemedText>
-        </ThemedView>
+    <ScrollView
+      style={s.root}
+      contentContainerStyle={{
+        padding: 16,
+        paddingTop: insets.top + 16,
+        paddingBottom: 140,
+      }}
+    >
+      <Text style={s.title}>AinSutra (আইনসূত্র)</Text>
+      <Text style={s.sub}>
+        Smart Citizen Legal Rights & Pro-Bono Aid Matching
+      </Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === "web" && <WebBadge />}
-        <Link href="/login" style={{ marginTop: 20 }}>
-          <ThemedText type="link">Go to Login Screen →</ThemedText>
-        </Link>
-        <Link href="/lawyers" style={{ marginTop: 10 }}>
-          <ThemedText type="link">Find Lawyers →</ThemedText>
-        </Link>
-        <Link href="/case-form" style={{ marginTop: 10 }}>
-          <ThemedText type="link">Submit a Case →</ThemedText>
-        </Link>
-        <Link href={"/community" as any} style={{ marginTop: 10 }}>
-          <ThemedText type="link">Community →</ThemedText>
-        </Link>
-        <Link href={"/profile" as any} style={{ marginTop: 10 }}>
-          <ThemedText type="link">My Profile →</ThemedText>
-        </Link>
-        <Link href={"/tools" as any} style={{ marginTop: 10 }}>
-          <ThemedText type="link">Legal Tools →</ThemedText>
-        </Link>
-        <Link href={"/assistant" as any} style={{ marginTop: 10 }}>
-          <ThemedText type="link">Legal Assistant (AI) →</ThemedText>
-        </Link>
-      </SafeAreaView>
-    </ThemedView>
+      {ACTIONS.map((a) => (
+        <TouchableOpacity
+          key={a.path}
+          style={s.card}
+          onPress={() => router.push(a.path as any)}
+        >
+          <View style={s.iconWrap}>
+            <Ionicons name={a.icon as any} size={24} color="#d4a24c" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={s.cardTitle}>{a.title}</Text>
+            <Text style={s.cardSub}>{a.sub}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color="#8a7a6a" />
+        </TouchableOpacity>
+      ))}
+    </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    flexDirection: "row",
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: "center",
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: "center",
-    justifyContent: "center",
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
+const s = StyleSheet.create({
+  root: { flex: 1, backgroundColor: "#150e0a" },
   title: {
+    color: "#f3e6d3",
+    fontSize: 26,
+    fontWeight: "700",
     textAlign: "center",
   },
-  code: {
-    textTransform: "uppercase",
+  sub: {
+    color: "#c9b8a0",
+    fontSize: 13,
+    textAlign: "center",
+    marginTop: 4,
+    marginBottom: 18,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: "stretch",
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    backgroundColor: "#231810",
+    borderRadius: 16,
+    padding: 14,
+    marginBottom: 10,
   },
+  iconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: "#3a2a1a",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  cardTitle: { color: "#f3e6d3", fontSize: 16, fontWeight: "600" },
+  cardSub: { color: "#a8977f", fontSize: 12, marginTop: 2 },
 });
