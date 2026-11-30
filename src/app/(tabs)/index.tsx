@@ -75,6 +75,9 @@ export default function HomeScreen() {
         <Link href={"/tools" as any} style={{ marginTop: 10 }}>
           <ThemedText type="link">Legal Tools →</ThemedText>
         </Link>
+        <Link href={"/assistant" as any} style={{ marginTop: 10 }}>
+          <ThemedText type="link">Legal Assistant (AI) →</ThemedText>
+        </Link>
       </SafeAreaView>
     </ThemedView>
   );
