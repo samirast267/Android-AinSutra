@@ -37,11 +37,28 @@
       "expo-status-bar",
       "expo-web-browser",
       "@react-native-community/datetimepicker",
-      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "88cb1957-1902-41f9-9ed2-b932a91073ed"
+      }
     }
   }
 }
