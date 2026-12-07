@@ -3,4 +3,5 @@
 //export const API_URL = "http://192.168.1.21:3000"; //CSESTL wifi ip
 export const CLOUDINARY_CLOUD_NAME = "zf41z7sa";
 export const CLOUDINARY_UPLOAD_PRESET = "AinSutra(আইনসূত্র)_unsigned";
-export const API_URL = "http://192.168.0.101:3000"; // home wifi.
+//export const API_URL = "http://192.168.0.101:3000"; // home wifi.
+export const API_URL = "http://192.168.137.1:3000";
