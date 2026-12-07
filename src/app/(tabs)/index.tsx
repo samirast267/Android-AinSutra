@@ -47,6 +47,12 @@ const ACTIONS = [
     path: "/report",
   },
   {
+    title: "AI Case Predictor",
+    sub: "On-device ML, real-time category prediction",
+    icon: "analytics",
+    path: "/predict",
+  },
+  {
     title: "My Profile",
     sub: "Email, phone OTP, JWT",
     icon: "person-circle",
